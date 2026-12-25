@@ -1,0 +1,465 @@
+\documentclass[UTF8,a4paper,11pt,oneside,fontset=none]{ctexart}
+\usepackage{aiaadc_exam}
+
+\examheader{华中科技大学 2024--2025 学年第 1 学期《线性代数》考试试卷（回忆版）}{原题来源：自学数华科整理（仅限非商业学习交流）}
+\hypersetup{
+  pdftitle={2024-2025学年第一学期线性代数考试试卷（回忆版）参考答案与详细解析},
+  pdfauthor={AIAADC · 人工智能与自动化学院学业发展与支持中心}
+}
+
+\begin{document}
+
+% ==================== 第 1 页：速查首页 ====================
+\examtitleblock
+  {华中科技大学 2024--2025 学年第一学期}
+  {《线性代数》考试试卷（回忆版）· 参考答案与解析}
+  {考试方式：闭卷 \quad|\quad 考试时间：2025 年 1 月 12 日\ 8:30--11:00 \quad|\quad 满分：100 分}
+  {AIAADC 学业发展与支持中心整理重排 \quad|\quad 配套空白卷见《试题打印版》PDF}
+
+\begin{summarybox}
+{\sffamily\bfseries\color{NavyBlue}速查答案总表}
+\vspace{4pt}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}cp{11.6cm}@{}}
+\toprule
+题号 & 参考答案 \\
+\midrule
+一、判断 & 1.\ $\checkmark$ \quad 2.\ $\times$ \quad 3.\ $\times$ \quad 4.\ $\checkmark$ \quad 5.\ $\times$ \quad 6.\ $\checkmark$ \quad 7.\ $\times$ \quad 8.\ $\checkmark$ \quad（共 16 分） \\
+\midrule
+二、填空 &
+1.\ $\dfrac{47}{6}$ \qquad
+2.\ $\begin{bmatrix}1&0&0\\0&1&0\\-3&0&1\end{bmatrix}$ \qquad
+3.\ $-2$ \qquad
+4.\ $14$ \qquad
+5.\ $a=\pm 4,\ b=1$ \\[8pt]
+\midrule
+三 & $X = \begin{bmatrix} -\frac{3}{2} & 0 & 0 \\ 0 & 2 & -5 \\ 0 & 0 & 2 \end{bmatrix}$ \\[10pt]
+四 & (1) $\dim V = 3$；\quad (2) 取基 $\{\alpha_1,\alpha_2,\alpha_3\}$，$\alpha_4 = 11\alpha_1 - 6\alpha_2$（基不唯一） \\
+五 & (1) $k = -1$；\quad (2) 经正交变换 $X = CY$ 化为标准形 $f = \dfrac{1}{2}y_1^2 - y_2^2 - y_3^2$ \\[2pt]
+六 & (1) ① $\lambda \neq \pm 1$；② $\lambda = 1$；③ $\lambda = -1$；\quad (2) 交线 $\begin{cases}x+y=2,\\z=-1\end{cases}$ \\[4pt]
+七 & (1) 左乘 $A^{n-k}$ 逐次递推证线性无关；\quad (2) 不能相似对角化 \\
+八 & (1) 行消元使 $x$ 仅留第 1 行；\\ & (2) 代入 $x=-a,-b$ 插值即得 $D=\dfrac{af(b)-bf(a)}{a-b}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{summarybox}
+
+\begin{notebox}
+\textbf{说明：}原 PDF 带有斜向灰色大字水印且无参考答案。本版本经逐页逐式核校后重排为全矢量双 PDF（纯净打印版与本解析版），保留非商业公益来源标注，并补齐全部 19 道题的规范详解与几何示意；全部行列式、矩阵运算、特征值、二次型及方程组讨论均已通过 \texttt{SymPy} 验算。其中判断第 2 题未限定 $n\geqslant 3$（$n=2$ 为反例），判断第 3 题未限定 $AX=b$ 有解，填空第 5 题勿漏负根 $a=-4$。
+\end{notebox}
+
+\vspace{6pt}
+\begin{center}
+{\footnotesize\sffamily\color{gray} 第 2 页起按原试卷题号顺序直接排版：题干 $\to$ 答案 $\to$ 解析，便于直接阅读与校对。}
+\end{center}
+
+\clearpage
+
+% ==================== 一、判断题 ====================
+\section*{一、判断题（每题 2 分，共 16 分）}
+
+\examq{1.}{2 分} （\qquad）设 $f(x)=\begin{vmatrix} 3 & -1 & x \\ x & 2 & 5 \\ 1 & 4 & x \end{vmatrix}$，则其一次项的系数为 $4$.
+\quickans{$\checkmark$（正确）}
+\solhead 按第一行展开行列式：
+\begin{align*}
+  f(x) &= 3\begin{vmatrix} 2 & 5 \\ 4 & x \end{vmatrix}
+         - (-1)\begin{vmatrix} x & 5 \\ 1 & x \end{vmatrix}
+         + x\begin{vmatrix} x & 2 \\ 1 & 4 \end{vmatrix} \\
+       &= 3(2x-20) + (x^2-5) + x(4x-2) = 5x^2 + 4x - 65.
+\end{align*}
+一次项系数确实为 $4$，命题正确。
+\probsep
+
+\examq{2.}{2 分} （\qquad）设 $A$ 为 $n$ 阶方阵，若 $r(A^*)=1$，则 $r((A^*)^*)=0$.（$r$ 表示秩）
+\quickans{$\times$（错误）}
+\solhead 当 $n \geqslant 3$ 时，由 $r(A^*)=1$ 可得 $r(A)=n-1<n$，故 $|A|=0$，从而
+\[
+(A^*)^* = |A|^{n-2} A = O \implies r\bigl((A^*)^*\bigr) = 0.
+\]
+但题干未限定 $n \geqslant 3$。取 $n=2$ 且 $A=\begin{bmatrix}1&0\\0&0\end{bmatrix}$，则 $A^*=\begin{bmatrix}0&0\\0&1\end{bmatrix}$ 满足 $r(A^*)=1$，而 $(A^*)^*=\begin{bmatrix}1&0\\0&0\end{bmatrix}=A$，此时 $r\bigl((A^*)^*\bigr)=1\neq 0$。故命题错误。
+\begin{notebox}
+\textbf{注：}公式 $(A^*)^* = |A|^{n-2}A$ 仅适用于 $n \geqslant 3$；当 $n=2$ 时恒有 $(A^*)^* = A$。
+\end{notebox}
+\probsep
+
+\examq{3.}{2 分} （\qquad）设 $A$ 为 $m\times n$ 矩阵，若存在 $n\times m$ 矩阵 $B$，使得 $BA=I$，$I$ 为单位矩阵，则线性方程组 $AX=b$ 的解为 $X=Bb$.
+\quickans{$\times$（错误）}
+\solhead $BA = I_n$ 说明 $A$ 列满秩；若方程组 $AX=b$ \textbf{有解}，两边左乘 $B$ 得 $X = Bb$，确为唯一解。
+
+但当 $m > n$ 时，$AX=b$ 可能无解。反例：取 $A = \begin{bmatrix}1\\0\end{bmatrix}$，$B = \begin{bmatrix}1 & 0\end{bmatrix}$，$b = \begin{bmatrix}0\\1\end{bmatrix}$，满足 $BA = I_1$，而 $A(Bb) = \begin{bmatrix}0\\0\end{bmatrix} \neq b$，即 $Bb$ 并非方程组的解。
+\probsep
+
+\examq{4.}{2 分} （\qquad）设向量组 $\{\alpha_1,\alpha_2,\dots,\alpha_m\}$ 线性无关，且可由 $\{\beta_1,\beta_2,\dots,\beta_m\}$ 线性表出，则 $\{\beta_1,\beta_2,\dots,\beta_m\}$ 线性无关.
+\quickans{$\checkmark$（正确）}
+\solhead 由「可由另一向量组线性表出」的秩不等式可得：
+\[
+m = r(\alpha_1,\dots,\alpha_m) \leqslant r(\beta_1,\dots,\beta_m) \leqslant m.
+\]
+因此 $r(\beta_1,\dots,\beta_m) = m$，故 $\{\beta_1,\dots,\beta_m\}$ 必线性无关。
+\probsep
+
+\examq{5.}{2 分} （\qquad）设 $A,B,C$ 均为 $n$ 阶方阵，若 $AB=C$，矩阵 $B$ 可逆，则 $A$ 的行向量组与 $C$ 的行向量组等价.
+\quickans{$\times$（错误）}
+\solhead 右乘可逆矩阵 $B$ 等价于实施一系列初等\textbf{列}变换，保证的是 $A$ 与 $C$ 的\textbf{列}向量组等价，而非行向量组等价。
+
+反例：取 $A=\begin{bmatrix}1&0\\0&0\end{bmatrix}$，$B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$（可逆），则 $C=AB=\begin{bmatrix}0&1\\0&0\end{bmatrix}$。$A$ 的行空间为 $\operatorname{span}\{(1,0)\}$，$C$ 的行空间为 $\operatorname{span}\{(0,1)\}$，二者不等价。
+\probsep
+
+\examq{6.}{2 分} （\qquad）设 $AX=O$ 和 $BX=O$ 均为 $m\times n$ 型线性方程组. 若 $AX=O$ 的解均是 $BX=O$ 的解，则 $r(A)\geqslant r(B)$.
+\quickans{$\checkmark$（正确）}
+\solhead 记齐次方程组 $AX=O$ 与 $BX=O$ 的解空间分别为 $N(A)$、$N(B)$。由题意 $N(A) \subseteq N(B)$，故 $\dim N(A) \leqslant \dim N(B)$。由秩-零化度定理得
+\[
+n - r(A) \leqslant n - r(B) \implies r(A) \geqslant r(B).
+\]
+\probsep
+
+\examq{7.}{2 分} （\qquad）正交向量组一定线性无关.
+\quickans{$\times$（错误）}
+\solhead 零向量与任意向量的内积均为 $0$，若正交向量组中含有零向量，则该向量组必线性相关。严格成立的结论为：「两两正交的\textbf{非零}向量组一定线性无关」。
+\probsep
+
+\examq{8.}{2 分} （\qquad）设 $A,B$ 均为 $n$ 阶方阵，若 $AB=A-B$，则 $AB=BA$.
+\quickans{$\checkmark$（正确）}
+\solhead 将 $AB = A - B$ 变形并配凑单位矩阵 $I$：
+\[
+(A+I)(I-B) = A - AB + I - B = I.
+\]
+因 $A+I$ 与 $I-B$ 均为 $n$ 阶方阵且乘积为 $I$，故二者互逆，从而 $(I-B)(A+I)=I$。展开得 $I + A - B - BA = I$，即 $BA = A - B = AB$。
+
+% ==================== 二、填空题 ====================
+\section*{二、填空题（每题 4 分，共 20 分）}
+
+\examq{1.}{4 分} 设三阶方阵 $A$ 的三个特征值为 $1, 2, 3$，则 $\operatorname{tr}(A+A^{-1})=$ \underline{\hspace{2.6cm}}.
+\quickans{$\dfrac{47}{6}$}
+\solhead $A$ 的特征值为 $1,2,3$，均非零，故 $A$ 可逆，且 $A^{-1}$ 的特征值为 $1,\dfrac{1}{2},\dfrac{1}{3}$。于是 $A+A^{-1}$ 的特征值为 $1+1,\ 2+\dfrac{1}{2},\ 3+\dfrac{1}{3}$，因此
+\[
+\operatorname{tr}(A+A^{-1}) = (1+2+3) + \left(1 + \frac{1}{2} + \frac{1}{3}\right) = 6 + \frac{11}{6} = \frac{47}{6}.
+\]
+\probsep
+
+\examq{2.}{4 分} 已知将三阶可逆阵 $A$ 的第 $1$ 行的 $3$ 倍加到第 $3$ 行得矩阵 $B$，则 $AB^{-1}=$ \underline{\hspace{3.2cm}}.
+\quickans{$\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -3 & 0 & 1 \end{bmatrix}$}
+\solhead 左乘初等矩阵对应初等行变换。记 $E_{31}(3) = \begin{bmatrix}1&0&0\\0&1&0\\3&0&1\end{bmatrix}$，则 $B = E_{31}(3)A$，于是
+\[
+AB^{-1} = A\bigl(E_{31}(3)A\bigr)^{-1} = A A^{-1} E_{31}(3)^{-1} = E_{31}(-3) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -3 & 0 & 1 \end{bmatrix}.
+\]
+\probsep
+
+\examq{3.}{4 分} $A, B, C$ 均为三阶矩阵，$A=\begin{bmatrix} 0 & 0 & -1 \\ 0 & 1 & 0 \\ 2 & 0 & 0 \end{bmatrix}$，且 $(AC)^{-1}=-(CB)^{-1}$，则 $|B|=$ \underline{\hspace{2.4cm}}.
+\quickans{$-2$}
+\solhead 由 $(AC)^{-1} = -(CB)^{-1}$ 两边同时取逆得 $AC = -CB$。两边取行列式（均为三阶方阵）：
+\[
+|A|\,|C| = (-1)^3 |C|\,|B| = -|C|\,|B|.
+\]
+因 $CB$ 可逆故 $|C| \neq 0$，约去 $|C|$ 得 $|B| = -|A|$。按第二行展开 $|A| = 1 \cdot \begin{vmatrix}0&-1\\2&0\end{vmatrix} = 2$，故 $|B| = -2$。
+
+\clearpage
+\examq{4.}{4 分} 已知空间中两点 $A(1,0,-1)$、$B(1,-2,0)$，记 $O$ 为原点，以 $OA, OB$ 为边作平行四边形 $OACB$，则 $|\overrightarrow{OC}|^2+|\overrightarrow{AB}|^2=$ \underline{\hspace{2.4cm}}.（$|\cdot|$ 表示向量的长度）
+\quickans{$14$}
+\solhead 由 $\overrightarrow{OA}=(1,0,-1)$、$\overrightarrow{OB}=(1,-2,0)$ 及平行四边形法则得
+\[
+\overrightarrow{OC} = \overrightarrow{OA} + \overrightarrow{OB} = (2,-2,-1),
+\qquad
+\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA} = (0,-2,1).
+\]
+直接计算得
+\[
+|\overrightarrow{OC}|^2 + |\overrightarrow{AB}|^2 = \bigl(2^2+(-2)^2+(-1)^2\bigr) + \bigl(0^2+(-2)^2+1^2\bigr) = 9 + 5 = 14.
+\]
+\examfig{figures/q2_4_parallelogram.png}{图 1 \quad 平行四边形 $OACB$ 与对角线向量几何示意}{0.72}
+\begin{notebox}
+\textbf{注：}也可直接用平行四边形恒等式 $|\overrightarrow{OC}|^2 + |\overrightarrow{AB}|^2 = 2\bigl(|\overrightarrow{OA}|^2 + |\overrightarrow{OB}|^2\bigr) = 2(2 + 5) = 14$。
+\end{notebox}
+
+\clearpage
+\needspace{12\baselineskip}
+\examq{5.}{4 分} 二次型 $f(x_1,x_2)=x_1^2+ax_1x_2+4x_2^2$ 经过正交变换变为 $f(y_1,y_2)=4y_1^2+4y_1y_2+by_2^2$，则 $a, b$ 分别\mbox{为~\underline{\hspace{2.8cm}}}.
+\quickans{$a = \pm 4,\quad b = 1$}
+\solhead 两个二次型对应的实对称矩阵分别为
+\[
+A = \begin{bmatrix} 1 & a/2 \\ a/2 & 4 \end{bmatrix},
+\qquad
+B = \begin{bmatrix} 4 & 2 \\ 2 & b \end{bmatrix}.
+\]
+经正交变换相合同且相似，故迹与行列式均相等：
+\[
+\begin{cases}
+\operatorname{tr}(A) = \operatorname{tr}(B) \implies 1 + 4 = 4 + b \implies b = 1, \\[4pt]
+|A| = |B| \implies 4 - \dfrac{a^2}{4} = 4b - 4 = 0 \implies a^2 = 16 \implies a = \pm 4.
+\end{cases}
+\]
+\begin{notebox}
+\textbf{注：}切勿漏掉负根 $a=-4$。当 $a=\pm 4,\ b=1$ 时，$A$ 与 $B$ 的特征多项式均为 $\lambda^2 - 5\lambda = 0$（特征值均为 $0$ 和 $5$），确为正交相似。
+\end{notebox}
+
+\clearpage
+% ==================== 三至八、解答与证明题 ====================
+\section*{三至八、计算、解答与证明题（共 64 分）}
+
+\examq{三、}{10 分} 设矩阵 $A=\begin{bmatrix} 2 & 0 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{bmatrix}$，三阶方阵 $X$ 满足方程 $A^*X = AX + A^{-1} + I_3$，求矩阵 $X$.（$A^*$ 为 $A$ 的伴随矩阵）
+\begingroup
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.0}
+\quickans{$X = \begin{bmatrix} -\frac{3}{2} & 0 & 0 \\ 0 & 2 & -5 \\ 0 & 0 & 2 \end{bmatrix}$}
+\solhead 移项合并得 $(A^* - A)X = A^{-1} + I_3$。由于 $A$ 为上三角矩阵，$|A| = 2\times 1\times 1 = 2 \neq 0$，故 $A$ 可逆。利用分块对角结构直接求逆与伴随矩阵：
+\[
+\begin{aligned}
+A^{-1} &= \begin{bmatrix} \frac{1}{2} & 0 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix},
+&\qquad
+A^* &= |A|A^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 2 \\ 0 & 0 & 2 \end{bmatrix}, \\[3pt]
+A^* - A &= \begin{bmatrix} -1 & 0 & 0 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{bmatrix},
+&\qquad
+A^{-1} + I_3 &= \begin{bmatrix} \frac{3}{2} & 0 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{bmatrix}.
+\end{aligned}
+\]
+因 $|A^* - A| = -1 \neq 0$，$A^* - A$ 可逆。求逆并左乘得唯一解：
+\[
+(A^* - A)^{-1} = \begin{bmatrix} -1 & 0 & 0 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{bmatrix},
+\qquad
+X = \begin{bmatrix} -1 & 0 & 0 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{bmatrix}
+    \begin{bmatrix} \frac{3}{2} & 0 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{bmatrix}
+  = \begin{bmatrix} -\frac{3}{2} & 0 & 0 \\ 0 & 2 & -5 \\ 0 & 0 & 2 \end{bmatrix}.
+\]
+\begin{notebox}
+\textbf{检验：}$A^*X = \begin{bmatrix}-\frac{3}{2}&0&0\\0&4&-6\\0&0&4\end{bmatrix}$，$AX + A^{-1} + I_3 = \begin{bmatrix}-3&0&0\\0&2&-7\\0&0&2\end{bmatrix} + \begin{bmatrix}\frac{3}{2}&0&0\\0&2&1\\0&0&2\end{bmatrix} = A^*X$，等式成立。
+\end{notebox}
+\endgroup
+
+\clearpage
+\examq{四、}{10 分} 设向量组 $\alpha_1=[1,2,-1,1]^{\mathrm{T}}$，$\alpha_2=[2,3,-2,0]^{\mathrm{T}}$，$\alpha_3=[0,3,1,5]^{\mathrm{T}}$，$\alpha_4=[-1,4,1,11]^{\mathrm{T}}$. 求：
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.8em, itemsep=2pt]
+  \item 由 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 生成的向量空间 $V$ 的维数；
+  \item 在上面的向量组中选择一组基，并将剩余的向量用这组基线性表示.
+\end{enumerate}
+\quickans{（1）$\dim V = 3$；\qquad （2）取基 $\{\alpha_1,\alpha_2,\alpha_3\}$，则 $\alpha_4 = 11\alpha_1 - 6\alpha_2$.}
+\solhead 以 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 为列构造矩阵 $M$，作初等行变换化为行最简形：
+\begin{align*}
+M = \begin{bmatrix} 1 & 2 & 0 & -1 \\ 2 & 3 & 3 & 4 \\ -1 & -2 & 1 & 1 \\ 1 & 0 & 5 & 11 \end{bmatrix}
+&\xrightarrow[\substack{r_3+r_1\\r_4-r_1}]{r_2-2r_1}
+\begin{bmatrix} 1 & 2 & 0 & -1 \\ 0 & -1 & 3 & 6 \\ 0 & 0 & 1 & 0 \\ 0 & -2 & 5 & 12 \end{bmatrix}
+\xrightarrow[r_4-2r_2]{r_2\times(-1)}
+\begin{bmatrix} 1 & 2 & 0 & -1 \\ 0 & 1 & -3 & -6 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & -1 & 0 \end{bmatrix} \\
+&\xrightarrow[\substack{r_2+3r_3\\r_4+r_3}]{}
+\begin{bmatrix} 1 & 2 & 0 & -1 \\ 0 & 1 & 0 & -6 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
+\xrightarrow{r_1-2r_2}
+\begin{bmatrix} 1 & 0 & 0 & 11 \\ 0 & 1 & 0 & -6 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}.
+\end{align*}
+
+\solstep{（1）}由行最简形可知 $r(M) = 3$，因此向量空间 $V = \operatorname{span}\{\alpha_1,\alpha_2,\alpha_3,\alpha_4\}$ 的维数为 $\dim V = 3$.
+
+\solstep{（2）}主元列为第 $1, 2, 3$ 列，故可选取一组基为 $\{\alpha_1, \alpha_2, \alpha_3\}$。由第 $4$ 列直接读出线性表示：
+\[
+\alpha_4 = 11\alpha_1 - 6\alpha_2 + 0\cdot\alpha_3 = 11\alpha_1 - 6\alpha_2.
+\]
+\begin{notebox}
+\textbf{检验与注：}$11[1,2,-1,1]^{\mathrm{T}} - 6[2,3,-2,0]^{\mathrm{T}} = [-1,4,1,11]^{\mathrm{T}} = \alpha_4$。基的选取不唯一，只要包含 $\alpha_3$ 并从 $\{\alpha_1,\alpha_2,\alpha_4\}$ 中任选两个即可。
+\end{notebox}
+\probsep
+
+\examq{五、}{12 分} 已知 $\alpha=\begin{bmatrix} 2 \\ k \\ -1 \end{bmatrix}$ 是 $A=\begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}$ 的逆矩阵 $A^{-1}$ 的特征向量. 求：
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.8em, itemsep=2pt]
+  \item 常数 $k$ 的值；
+  \item 正交变换 $X=CY$，将二次型 $f=X^{\mathrm{T}}A^{-1}X$ 化为标准形.
+\end{enumerate}
+\quickans{（1）$k = -1$；\qquad （2）经正交变换 $X = CY$ 化为标准形 $f = \dfrac{1}{2}y_1^2 - y_2^2 - y_3^2$（$C$ 见下）. }
+\solhead \textbf{（1）}\;因为 $A$ 可逆，若 $\alpha$ 是 $A^{-1}$ 对应特征值 $\mu$ 的特征向量，则 $A\alpha = \mu^{-1}\alpha$，即 $\alpha$ 也是 $A$ 的特征向量。设 $A\alpha = \lambda\alpha$：
+\[
+\begin{bmatrix}0&1&1\\1&0&1\\1&1&0\end{bmatrix}\begin{bmatrix}2\\k\\-1\end{bmatrix}
+= \begin{bmatrix}k-1\\1\\2+k\end{bmatrix}
+= \lambda\begin{bmatrix}2\\k\\-1\end{bmatrix}.
+\]
+第一、三式相加得 $(k-1)+(2+k)=\lambda(2-1)$，即 $\lambda = 2k+1$。代入第二式：
+\[
+1 = k(2k+1) \implies 2k^2 + k - 1 = (2k-1)(k+1) = 0 \implies k = -1 \text{ 或 } k = \frac{1}{2}.
+\]
+代入第一式 $k-1 = 2\lambda = 4k+2$ 检验：当 $k=\frac{1}{2}$ 时左边 $-\frac{1}{2}\neq$ 右边 $4$，舍去；故 $k=-1$（此时 $\lambda=\mu=-1$）。
+
+\solstep{（2）}注意到 $A = J_3 - I_3$（$J_3$ 为全 $1$ 矩阵），其特征多项式为
+{\renewcommand{\arraystretch}{0.95}\[
+|\lambda I - A| = \begin{vmatrix}\lambda&-1&-1\\-1&\lambda&-1\\-1&-1&\lambda\end{vmatrix} = (\lambda - 2)(\lambda + 1)^2.
+\]}
+于是 $A$ 的特征值为 $\lambda_1 = 2,\ \lambda_2 = \lambda_3 = -1$，从而 $A^{-1}$ 的特征值为 $\mu_1 = \dfrac{1}{2},\ \mu_2 = \mu_3 = -1$。分别求各特征子空间的标准正交基：
+\begin{itemize}[leftmargin=1.8em, itemsep=1.5pt, topsep=2pt]
+  \item 对 $\mu_1 = \frac{1}{2}$（即 $\lambda_1 = 2$）：解 $(2I-A)X=O$ 得基础解系 $p_1=[1,1,1]^{\mathrm{T}}$，单位化得 $u_1 = \dfrac{1}{\sqrt{3}}[1,1,1]^{\mathrm{T}}$.
+  \item 对 $\mu_2 = \mu_3 = -1$（即 $\lambda_2 = \lambda_3 = -1$）：解 $(-I-A)X=O$ 即 $x_1+x_2+x_3=0$，取基础解系 $p_2=[1,-1,0]^{\mathrm{T}}$、$p_3=[1,1,-2]^{\mathrm{T}}$。二者已满足 $p_2^{\mathrm{T}}p_3=0$ 且均与 $p_1$ 正交（实对称矩阵不同特征值的特征向量必正交），直接单位化得
+  \[
+  u_2 = \frac{1}{\sqrt{2}}[1,-1,0]^{\mathrm{T}}, \qquad u_3 = \frac{1}{\sqrt{6}}[1,1,-2]^{\mathrm{T}}.
+  \]
+\end{itemize}
+令正交矩阵
+\[
+C = \begin{bmatrix} u_1 & u_2 & u_3 \end{bmatrix}
+  = \begin{bmatrix}
+    \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\[4pt]
+    \frac{1}{\sqrt{3}} & -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\[4pt]
+    \frac{1}{\sqrt{3}} & 0 & -\frac{2}{\sqrt{6}}
+  \end{bmatrix},
+\]
+则经正交变换 $X = CY$，二次型化为标准形 $f = \dfrac{1}{2}y_1^2 - y_2^2 - y_3^2$.
+\begin{notebox}
+\textbf{注：}{\renewcommand{\arraystretch}{0.88}$A^{-1} = \frac{1}{2}\left[\begin{smallmatrix}-1&1&1\\1&-1&1\\1&1&-1\end{smallmatrix}\right]$}，亦可直接验算特征值与正交化结果。正交矩阵 $C$ 不唯一，只要 $u_2,u_3$ 为平面 $x_1+x_2+x_3=0$ 的任意标准正交基即可。
+\end{notebox}
+
+\clearpage
+\examq{六、}{12 分} 已知空间直角坐标系中三平面的方程分别为：
+\[
+\pi_1:\ x+y+z=1, \qquad \pi_2:\ x+\lambda y-z=3, \qquad \pi_3:\ \lambda x+y+z=2-\lambda.
+\]
+问：
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.8em, itemsep=2pt]
+  \item $\lambda$ 取何值时，这三个平面：① 交于一点；② 交于一直线；③ 没有公共交点；
+  \item 当它们交于一直线时，求直线的方程.
+\end{enumerate}
+\quickans{（1）① $\lambda \neq 1$ 且 $\lambda \neq -1$；② $\lambda = 1$；③ $\lambda = -1$。\quad （2）$\begin{cases}x+y=2,\\ z=-1\end{cases}$（或参数式 $x=2-t,\ y=t,\ z=-1,\ t\in\mathbb{R}$）.}
+\solhead 写出系数矩阵 $A$ 与增广矩阵 $\overline{A}$：
+\[
+A = \begin{bmatrix}1&1&1\\1&\lambda&-1\\\lambda&1&1\end{bmatrix},
+\qquad
+\overline{A} = \begin{bmatrix}1&1&1&1\\1&\lambda&-1&3\\\lambda&1&1&2-\lambda\end{bmatrix}.
+\]
+计算系数行列式：
+\begin{align*}
+|A| &= \begin{vmatrix}1&1&1\\1&\lambda&-1\\\lambda&1&1\end{vmatrix}
+    \xrightarrow[r_3-\lambda r_1]{r_2-r_1}
+    \begin{vmatrix}1&1&1\\0&\lambda-1&-2\\0&1-\lambda&1-\lambda\end{vmatrix} \\
+    &= (\lambda-1)\begin{vmatrix}\lambda-1&-2\\-1&-1\end{vmatrix}
+    = (\lambda-1)(-\lambda-1) = -(\lambda-1)(\lambda+1).
+\end{align*}
+
+\solstep{（1）}分三种情形讨论：
+\begin{itemize}[leftmargin=1.8em, itemsep=4pt]
+  \item \textbf{① 交于一点：}当 $\lambda \neq 1$ 且 $\lambda \neq -1$ 时，$|A| \neq 0$，即 $r(A) = r(\overline{A}) = 3$，方程组有唯一解，三平面交于唯一一点。
+  \item \textbf{② 交于一直线：}当 $\lambda = 1$ 时，增广矩阵化简为
+  \[
+  \overline{A} = \begin{bmatrix}1&1&1&1\\1&1&-1&3\\1&1&1&1\end{bmatrix}
+  \xrightarrow{\text{行最简}}
+  \begin{bmatrix}1&1&0&2\\0&0&1&-1\\0&0&0&0\end{bmatrix}.
+  \]
+  此时 $r(A) = r(\overline{A}) = 2 < 3$，方程组有无穷多解且含 $1$ 个自由变量（$\pi_1$ 与 $\pi_3$ 重合，再与 $\pi_2$ 相交于一条直线）。
+  \item \textbf{③ 没有公共交点：}当 $\lambda = -1$ 时，增广矩阵化简为
+  \[
+  \overline{A} = \begin{bmatrix}1&1&1&1\\1&-1&-1&3\\-1&1&1&3\end{bmatrix}
+  \xrightarrow[r_3+r_1]{r_2-r_1}
+  \begin{bmatrix}1&1&1&1\\0&-2&-2&2\\0&2&2&4\end{bmatrix}
+  \xrightarrow{r_3+r_2}
+  \begin{bmatrix}1&1&1&1\\0&-2&-2&2\\0&0&0&6\end{bmatrix}.
+  \]
+  此时 $r(A) = 2 < r(\overline{A}) = 3$，方程组无解（$\pi_2: x-y-z=3$ 与 $\pi_3: x-y-z=-3$ 平行且不重合，均与 $\pi_1$ 相交）。
+\end{itemize}
+
+\solstep{（2）}当 $\lambda = 1$ 时，由（1）中行最简形得交线方程：
+\[
+\text{一般式：}\begin{cases}x+y=2,\\ z=-1;\end{cases}
+\qquad
+\text{参数式：}\begin{cases}x=2-t,\\ y=t,\\ z=-1\end{cases}(t\in\mathbb{R});
+\qquad
+\text{对称式：}\frac{x-2}{-1}=\frac{y}{1}=\frac{z+1}{0}.
+\]
+\examfig{figures/q6_three_planes.png}{图 2 \quad 三平面位置关系示意（依次取 $\lambda=0$、$\lambda=1$、$\lambda=-1$）}{0.98}
+
+\clearpage
+\examq{七、}{10 分} 设 $A$ 是 $n\,(n>1)$ 阶方阵，$\xi_1,\xi_2,\dots,\xi_n$ 是 $n$ 维列向量. 若：
+\[
+A\xi_1=\xi_2,\quad A\xi_2=2\xi_3,\quad \dots,\quad A\xi_{n-1}=(n-1)\xi_n,\quad A\xi_n=0,\quad \xi_n\neq 0.
+\]
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.8em, itemsep=2pt]
+  \item 证明：$\xi_1,\xi_2,\dots,\xi_n$ 线性无关；
+  \item $A$ 能否相似对角化？说明理由.
+\end{enumerate}
+\quickans{（1）见证明；\qquad （2）不能相似对角化.}
+\proofhead \textbf{（1）}\;设存在常数 $c_1,c_2,\dots,c_n$，使得
+\[
+c_1\xi_1 + c_2\xi_2 + \cdots + c_n\xi_n = 0. \tag{$*$}
+\]
+先观察 $A$ 的逐次作用规律：对任意 $1 \leqslant k \leqslant n-1$，
+\[
+A^{n-k}\xi_k = k(k+1)\cdots(n-1)\,\xi_n = \frac{(n-1)!}{(k-1)!}\,\xi_n \neq 0,
+\]
+而当 $j > k$ 时，$A^{n-k}\xi_j = 0$（作用次数已超过到达 $\xi_n$ 后再乘 $A$ 的次数）。
+
+用 $A^{n-1}$ 左乘 $(*)$ 得 $c_1(n-1)!\,\xi_n = 0$，由 $\xi_n \neq 0$ 得 $c_1 = 0$；代回后再用 $A^{n-2}$ 左乘得 $c_2\dfrac{(n-1)!}{1!}\,\xi_n = 0 \implies c_2 = 0$。依此类推，假设已证 $c_1 = \cdots = c_{k-1} = 0$（$1\leqslant k\leqslant n$），用 $A^{n-k}$ 左乘 $(*)$ 得
+\[
+c_k\,\frac{(n-1)!}{(k-1)!}\,\xi_n = 0 \implies c_k = 0.
+\]
+故 $c_1 = c_2 = \cdots = c_n = 0$，因此 $\xi_1,\xi_2,\dots,\xi_n$ 线性无关。
+
+\solhead \textbf{（2）}\;不能相似对角化。由（1）知 $\xi_1,\xi_2,\dots,\xi_n$ 构成 $\mathbb{R}^n$ 的一组基，且对基中每个向量均有 $A^n\xi_k = 0$，故 $A^n = O$（$A$ 为幂零矩阵）。
+
+设 $\lambda$ 为 $A$ 的任意特征值，对应非零特征向量 $v$，则 $0 = A^n v = \lambda^n v \implies \lambda = 0$。若 $A$ 可相似对角化，则存在可逆阵 $P$ 使 $P^{-1}AP = \operatorname{diag}(0,0,\dots,0) = O$，从而 $A = O$。这与 $A\xi_1 = \xi_2 \neq 0$（由（1）知 $\xi_2$ 非零，且 $n > 1$）矛盾！故 $A$ 不能相似对角化。
+\begin{notebox}
+\textbf{另解：}在基 $P = [\xi_1,\xi_2,\dots,\xi_n]$ 下，$P^{-1}AP$ 为严格下三角矩阵，零特征值的代数重数为 $n$；而 $r(A) = n-1$，故几何重数 $\dim N(A) = n - r(A) = 1 < n$（因 $n > 1$），故不能对角化。
+\end{notebox}
+
+\clearpage
+\examq{八、}{10 分} 设
+\[
+D(x)=\begin{vmatrix}
+  x_1+x & a+x & a+x & \cdots & a+x \\
+  b+x & x_2+x & a+x & \cdots & a+x \\
+  b+x & b+x & x_3+x & \cdots & a+x \\
+  \vdots & \vdots & \vdots & \ddots & \vdots \\
+  b+x & b+x & b+x & \cdots & x_n+x
+\end{vmatrix},
+\]
+其中 $a, b, x_1, x_2, \dots, x_n$ 都是给定的实数，且满足 $a\neq b$.
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.8em, itemsep=2pt]
+  \item 证明：$D(x)$ 是关于 $x$ 的不超过一次的多项式；
+  \item 令 $D=\begin{vmatrix} x_1 & a & \cdots & a \\ b & x_2 & \cdots & a \\ \vdots & \vdots & \ddots & \vdots \\ b & b & \cdots & x_n \end{vmatrix}$，$f(x)=(x_1-x)(x_2-x)\cdots(x_n-x)$，证明：$D=\dfrac{af(b)-bf(a)}{a-b}$.
+\end{enumerate}
+\quickans{（1）消去第 $2\sim n$ 行中的 $x$ 后按第 $1$ 行展开；\qquad （2）取 $x=-a,-b$ 化为三角行列式并插值求 $D(0)$.}
+\proofhead \textbf{（1）}\;将 $D(x)$ 的第 $2,3,\dots,n$ 行分别减去第 $1$ 行：
+\[
+D(x)=\begin{vmatrix}
+  x_1+x & a+x & a+x & \cdots & a+x \\
+  b-x_1 & x_2-a & 0 & \cdots & 0 \\
+  b-x_1 & b-a & x_3-a & \cdots & 0 \\
+  \vdots & \vdots & \vdots & \ddots & \vdots \\
+  b-x_1 & b-a & b-a & \cdots & x_n-a
+\end{vmatrix}.
+\]
+此时变量 $x$ \textbf{仅出现在第 $1$ 行}，且第 $1$ 行每个元素关于 $x$ 至多为一次，其余各行均不含 $x$。按第 $1$ 行展开得
+\[
+D(x) = \sum_{j=1}^n (m_{1j}+x)A_{1j}
+     = \left(\sum_{j=1}^n A_{1j}\right)x + \sum_{j=1}^n m_{1j}A_{1j},
+\]
+其中 $m_{11}=x_1$，$m_{1j}=a\,(j\geqslant 2)$，代数余子式 $A_{1j}$ 均与 $x$ 无关。因此 $D(x)$ 是关于 $x$ 的不超过一次的多项式。
+
+\solstep{（2）}由（1）可设 $D(x) = px + q$（$p,q$ 与 $x$ 无关），且 $D(0) = q = D$。分别代入 $x = -a$ 与 $x = -b$：
+\begin{itemize}[leftmargin=1.8em, itemsep=4pt]
+  \item 当 $x = -a$ 时，主对角线上方元素全为 $0$，$D(-a)$ 化为下三角行列式：
+  \[
+  D(-a)=\begin{vmatrix}
+    x_1-a & 0 & \cdots & 0 \\
+    b-a & x_2-a & \cdots & 0 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    b-a & b-a & \cdots & x_n-a
+  \end{vmatrix}
+  = \prod_{i=1}^n (x_i - a) = f(a).
+  \]
+  \item 当 $x = -b$ 时，主对角线下方元素全为 $0$，$D(-b)$ 化为上三角行列式：
+  \[
+  D(-b)=\begin{vmatrix}
+    x_1-b & a-b & \cdots & a-b \\
+    0 & x_2-b & \cdots & a-b \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \cdots & x_n-b
+  \end{vmatrix}
+  = \prod_{i=1}^n (x_i - b) = f(b).
+  \]
+\end{itemize}
+由此得到线性方程组：
+\[
+\begin{cases}
+  -ap + q = f(a), \\
+  -bp + q = f(b).
+\end{cases}
+\]
+第一式乘 $b$ 减去第二式乘 $a$，得 $(b-a)q = bf(a) - af(b)$。因 $a \neq b$，两边除以 $b-a$ 即得
+\[
+D = q = D(0) = \frac{af(b) - bf(a)}{a - b}. \qquad \square
+\]
+
+\end{document}

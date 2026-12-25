@@ -1,0 +1,113 @@
+\documentclass[UTF8,a4paper,zihao=5,oneside,fontset=none]{ctexart}
+\usepackage[print]{aiaadc_exam}
+
+\examheader{华中科技大学 2024--2025 学年第 1 学期《线性代数》考试试卷（回忆版）}{原题来源：自学数华科整理（仅限非商业学习交流）}
+\hypersetup{
+  pdftitle={2024-2025学年第一学期线性代数考试试卷（回忆版）试题打印版},
+  pdfauthor={AIAADC · 人工智能与自动化学院学业发展与支持中心}
+}
+
+\begin{document}
+
+\examprinthead
+  {华中科技大学 2024--2025 学年第一学期}
+  {《线性代数》考试试卷（回忆版）}
+  {考试方式：闭卷 \qquad 考试时间：2025 年 1 月 12 日 \quad 8:30--11:00 \qquad 满分：100 分}
+  {本卷为纯净打印练习版，不含任何答案与提示；详细解析见配套《参考答案与详细解析》PDF}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+题号 & 一（判断） & 二（填空） & 三 & 四 & 五 & 六 & 七 & 八 & 总分 \\
+\hline
+分值 & 16 & 20 & 10 & 10 & 12 & 12 & 10 & 10 & 100 \\
+\hline
+得分 & \hspace{0.9cm} & \hspace{0.9cm} & \hspace{0.75cm} & \hspace{0.75cm} & \hspace{0.75cm} & \hspace{0.75cm} & \hspace{0.75cm} & \hspace{0.75cm} & \hspace{0.85cm} \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{-2pt}
+\subsection*{一、判断题（每题 2 分，共 16 分）}
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=1.5pt, parsep=0.5pt, topsep=2pt]
+  \item （\qquad）设 $f(x)=\begin{vmatrix} 3 & -1 & x \\ x & 2 & 5 \\ 1 & 4 & x \end{vmatrix}$，则其一次项的系数为 $4$.
+  \item （\qquad）设 $A$ 为 $n$ 阶方阵，若 $r(A^*)=1$，则 $r((A^*)^*)=0$.（$r$ 表示秩）
+  \item （\qquad）设 $A$ 为 $m\times n$ 矩阵，若存在 $n\times m$ 矩阵 $B$，使得 $BA=I$，$I$ 为单位矩阵，则线性方程组 $AX=b$ 的解为 $X=Bb$.
+  \item （\qquad）设向量组 $\{\alpha_1,\alpha_2,\dots,\alpha_m\}$ 线性无关，且可由 $\{\beta_1,\beta_2,\dots,\beta_m\}$ 线性表出，则 $\{\beta_1,\beta_2,\dots,\beta_m\}$ 线性无关.
+  \item （\qquad）设 $A,B,C$ 均为 $n$ 阶方阵，若 $AB=C$，矩阵 $B$ 可逆，则 $A$ 的行向量组与 $C$ 的行向量组等价.
+  \item （\qquad）设 $AX=O$ 和 $BX=O$ 均为 $m\times n$ 型线性方程组. 若 $AX=O$ 的解均是 $BX=O$ 的解，则 $r(A)\geqslant r(B)$.
+  \item （\qquad）正交向量组一定线性无关.
+  \item （\qquad）设 $A,B$ 均为 $n$ 阶方阵，若 $AB=A-B$，则 $AB=BA$.
+\end{enumerate}
+
+\vspace{2pt}
+\subsection*{二、填空题（每题 4 分，共 20 分）}
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=3.5pt, parsep=0.5pt, topsep=2pt]
+  \item 设三阶方阵 $A$ 的三个特征值为 $1, 2, 3$，则 $\operatorname{tr}(A+A^{-1})=$ \underline{\hspace{2.6cm}}.
+  \item 已知将三阶可逆阵 $A$ 的第 $1$ 行的 $3$ 倍加到第 $3$ 行得矩阵 $B$，则 $AB^{-1}=$ \underline{\hspace{3.2cm}}.
+  \item $A, B, C$ 均为三阶矩阵，$A=\begin{bmatrix} 0 & 0 & -1 \\ 0 & 1 & 0 \\ 2 & 0 & 0 \end{bmatrix}$，且 $(AC)^{-1}=-(CB)^{-1}$，则 $|B|=$ \underline{\hspace{2.4cm}}.
+  \item 已知空间中两点 $A(1,0,-1)$、$B(1,-2,0)$，记 $O$ 为原点，以 $OA, OB$ 为边作平行四边形 $OACB$，则 $|\overrightarrow{OC}|^2+|\overrightarrow{AB}|^2=$ \underline{\hspace{2.4cm}}.（$|\cdot|$ 表示向量的长度）
+  \item 二次型 $f(x_1,x_2)=x_1^2+ax_1x_2+4x_2^2$ 经过正交变换变为 $f(y_1,y_2)=4y_1^2+4y_1y_2+by_2^2$，则 $a, b$ \mbox{分别为~\underline{\hspace{2.6cm}}}.
+\end{enumerate}
+
+\clearpage
+
+\subsection*{三、（10 分）}
+设矩阵 $A=\begin{bmatrix} 2 & 0 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{bmatrix}$，三阶方阵 $X$ 满足方程 $A^*X = AX + A^{-1} + I_3$，求矩阵 $X$.\mbox{（$A^*$ 为 $A$ 的伴随矩阵）}
+\answerspace{8.0cm}
+
+\vspace{4pt}
+\subsection*{四、（10 分）}
+设向量组 $\alpha_1=[1,2,-1,1]^{\mathrm{T}}$，$\alpha_2=[2,3,-2,0]^{\mathrm{T}}$，$\alpha_3=[0,3,1,5]^{\mathrm{T}}$，$\alpha_4=[-1,4,1,11]^{\mathrm{T}}$. 求：
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.8em, itemsep=2pt]
+  \item 由 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 生成的向量空间 $V$ 的维数；
+  \item 在上面的向量组中选择一组基，并将剩余的向量用这组基线性表示.
+\end{enumerate}
+\answerspace{8.0cm}
+
+\clearpage
+
+\subsection*{五、（12 分）}
+已知 $\alpha=\begin{bmatrix} 2 \\ k \\ -1 \end{bmatrix}$ 是 $A=\begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}$ 的逆矩阵 $A^{-1}$ 的特征向量. 求：
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.8em, itemsep=2pt]
+  \item 常数 $k$ 的值；
+  \item 正交变换 $X=CY$，将二次型 $f=X^{\mathrm{T}}A^{-1}X$ 化为标准形.
+\end{enumerate}
+\answerspace{7.1cm}
+
+\vspace{2pt}
+\subsection*{六、（12 分）}
+已知空间直角坐标系中三平面的方程分别为：
+\[\pi_1:\ x+y+z=1, \qquad \pi_2:\ x+\lambda y-z=3, \qquad \pi_3:\ \lambda x+y+z=2-\lambda.\]
+问：
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.8em, itemsep=2pt]
+  \item $\lambda$ 取何值时，这三个平面：① 交于一点；② 交于一直线；③ 没有公共交点；
+  \item 当它们交于一直线时，求直线的方程.
+\end{enumerate}
+\answerspace{7.0cm}
+
+\clearpage
+
+\subsection*{七、（10 分）}
+设 $A$ 是 $n\,(n>1)$ 阶方阵，$\xi_1,\xi_2,\dots,\xi_n$ 是 $n$ 维列向量. 若：
+\[A\xi_1=\xi_2,\quad A\xi_2=2\xi_3,\quad \dots,\quad A\xi_{n-1}=(n-1)\xi_n,\quad A\xi_n=0,\quad \xi_n\neq 0.\]
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.8em, itemsep=2pt]
+  \item 证明：$\xi_1,\xi_2,\dots,\xi_n$ 线性无关；
+  \item $A$ 能否相似对角化？说明理由.
+\end{enumerate}
+\answerspace{5.5cm}
+
+\vspace{2pt}
+\subsection*{八、（10 分）}
+设
+\[D(x)=\begin{vmatrix} x_1+x & a+x & a+x & \cdots & a+x \\ b+x & x_2+x & a+x & \cdots & a+x \\ b+x & b+x & x_3+x & \cdots & a+x \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ b+x & b+x & b+x & \cdots & x_n+x \end{vmatrix},\]
+其中 $a, b, x_1, x_2, \dots, x_n$ 都是给定的实数，且满足 $a\neq b$.
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.8em, itemsep=2pt]
+  \item 证明：$D(x)$ 是关于 $x$ 的不超过一次的多项式；
+  \item 令 $D=\begin{vmatrix} x_1 & a & \cdots & a \\ b & x_2 & \cdots & a \\ \vdots & \vdots & \ddots & \vdots \\ b & b & \cdots & x_n \end{vmatrix}$，$f(x)=(x_1-x)(x_2-x)\cdots(x_n-x)$，证明：$D=\dfrac{af(b)-bf(a)}{a-b}$.
+\end{enumerate}
+\answerspace{4.2cm}
+
+\end{document}

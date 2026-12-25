@@ -1,0 +1,256 @@
+% AIAADC Unified Exam Repair & Solution Style (v2.0)
+% Compiled with XeLaTeX. Supports BOTH:
+%   \usepackage{aiaadc_exam}         -> Airy, readable Solution Edition (原题 -> 答案 -> 分步解析)
+%   \usepackage[print]{aiaadc_exam}  -> Toner-saving Printable Blank Exam (纯净可打印手写卷)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{aiaadc_exam}[2026/12/25 v2.0 AIAADC Dual-Mode Exam & Solution Style]
+
+\newif\ifaiaadcprint
+\aiaadcprintfalse
+\DeclareOption{print}{\aiaadcprinttrue}
+\ProcessOptions\relax
+
+\ifaiaadcprint
+  \RequirePackage[a4paper,top=20mm,bottom=19mm,left=21mm,right=21mm,headheight=15pt,headsep=6mm,footskip=9mm]{geometry}
+\else
+  \RequirePackage[a4paper,top=23mm,bottom=22mm,left=22mm,right=22mm,headheight=15pt,headsep=7mm,footskip=10mm]{geometry}
+\fi
+
+\RequirePackage{amsmath,amssymb,bm,mathrsfs,mathtools,extarrows}
+\RequirePackage{graphicx}
+\RequirePackage[export]{adjustbox}
+\RequirePackage{booktabs,array,multirow,longtable}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{needspace}
+\RequirePackage{etoolbox}
+\RequirePackage{microtype}
+\RequirePackage{listings}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\RequirePackage[
+  colorlinks=true,
+  linkcolor=NavyBlue,
+  urlcolor=NavyBlue,
+  bookmarksopen=true,
+  bookmarksnumbered=true
+]{hyperref}
+
+% Unified AIAADC Palette (refined contrast & toner-friendly print mode)
+\definecolor{NavyBlue}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0E7490}
+\definecolor{WarmAmber}{HTML}{B45309}
+\definecolor{SlateLine}{HTML}{64748B}
+\definecolor{LightTint}{HTML}{F1F5F9}
+\definecolor{OrigBg}{HTML}{F8FAFC}
+\definecolor{AnsBg}{HTML}{ECFEFF}
+\definecolor{NoteBg}{HTML}{FFFBEB}
+\definecolor{NoteBorder}{HTML}{D97706}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{SoftGrid}{HTML}{CBD5E1}
+\definecolor{TextDark}{HTML}{1E293B}
+\definecolor{CodeBg}{HTML}{F8FAFC}
+
+% Unified Typography (authoritative CJK textbook pairing)
+\setCJKmainfont{Source Han Serif CN}[BoldFont=Source Han Serif CN Bold,ItalicFont=LXGW WenKai]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\setCJKmonofont{LXGW WenKai}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2473, "2160 -> "216F}
+
+% Comfortable Spacing & Rhythm (fixes cramped wall-of-text feedback)
+\ifaiaadcprint
+  \linespread{1.36}
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{0.36em plus 0.08em minus 0.04em}
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 1.5pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 1.5pt}
+  \setlength{\jot}{4.5pt}
+  \renewcommand{\arraystretch}{1.34}
+  \setlist{itemsep=4pt, parsep=2pt, topsep=4pt}
+\else
+  \linespread{1.46}
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{0.48em plus 0.12em minus 0.06em}
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\jot}{5.5pt}
+  \renewcommand{\arraystretch}{1.42}
+  \setlist{itemsep=4.5pt, parsep=2pt, topsep=4.5pt}
+\fi
+
+\setlength{\emergencystretch}{2.0em}
+\allowdisplaybreaks[3]
+
+% Metadata hooks
+\newcommand{\@examheaderleft}{AIAADC 课程试卷高清重排}
+\newcommand{\@examsource}{校内学业资料整理（仅限非商业学习交流）}
+\newcommand{\examheader}[2]{%
+  \renewcommand{\@examheaderleft}{#1}%
+  \renewcommand{\@examsource}{#2}%
+}
+
+% Header & Footer (width-bounded left box prevents long-title collision!)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\parbox[b]{0.72\linewidth}{\raggedright\footnotesize\color{gray}\sffamily \@examheaderleft}}
+\ifaiaadcprint
+  \fancyhead[R]{\footnotesize\color{gray}\sffamily 试题打印净版}
+  \fancyfoot[L]{\footnotesize\color{gray}\sffamily \@examsource \quad|\quad 配套答案见同名详解版 PDF}
+\else
+  \fancyhead[R]{\footnotesize\color{gray}\sffamily 参考答案与解析}
+  \fancyfoot[L]{\footnotesize\color{gray}\sffamily \@examsource}
+\fi
+\fancyfoot[R]{\footnotesize\color{gray}\sffamily 第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% Section headers (automatic orphan prevention across all papers!)
+\titleformat{\section}{\sffamily\bfseries\Large\color{NavyBlue}}{}{0em}{}[\vspace{-3pt}{\color{RuleGray}\rule{\linewidth}{0.9pt}}]
+\titlespacing*{\section}{0pt}{14pt}{9pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{TealAccent}}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\pretocmd{\section}{\needspace{10\baselineskip}}{}{}
+\pretocmd{\subsection}{\needspace{6\baselineskip}}{}{}
+
+% Code listing style (comfortable line spacing & padding)
+\lstset{
+  basicstyle=\ttfamily\small\linespread{1.18}\selectfont,
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{RuleGray},
+  keywordstyle=\color{NavyBlue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{WarmAmber},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  framesep=5pt,
+  aboveskip=7pt,
+  belowskip=7pt
+}
+
+% Semantic math macros
+\newcommand{\jj}{\mathrm{j}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+% Solution lead-in & step labels (clean university exam answer-key feel!)
+\newcommand{\solhead}{\par\addvspace{0.25em}\needspace{4\baselineskip}\noindent{\sffamily\bfseries\color{NavyBlue}解：}\ignorespaces}
+\newcommand{\altsolhead}{\par\addvspace{0.25em}\needspace{4\baselineskip}\noindent{\sffamily\bfseries\color{NavyBlue}另解：}\ignorespaces}
+\newcommand{\proofhead}{\par\addvspace{0.25em}\needspace{4\baselineskip}\noindent{\sffamily\bfseries\color{NavyBlue}证明：}\ignorespaces}
+\newcommand{\solstep}[1]{\par\addvspace{0.28em}\needspace{2.5\baselineskip}\noindent{\bfseries\color{TextDark}#1}\;\ignorespaces}
+\newcommand{\ans}[1]{{\color{TealAccent}\bfseries\sffamily 【#1】}}
+
+% Standard Solution Title Banner
+\newcommand{\examtitleblock}[4]{%
+  \begin{center}
+    {\sffamily\bfseries\Large\color{NavyBlue} #1}\\[5pt]
+    {\sffamily\bfseries\LARGE\color{NavyBlue} #2}\\[7pt]
+    {\normalsize\sffamily\color{TextDark} #3}\\[4pt]
+    {\footnotesize\sffamily\color{gray} #4}
+  \end{center}
+  \vspace{3pt}{\color{NavyBlue}\rule{\linewidth}{1.3pt}}\vspace{6pt}
+}
+
+% Printable Blank Exam Title Banner (monochrome-friendly, with student info line!)
+\newcommand{\examprinthead}[4]{%
+  \begin{center}
+    {\sffamily\bfseries\large\color{TextDark} #1}\\[4pt]
+    {\sffamily\bfseries\LARGE\color{NavyBlue} #2}\\[6pt]
+    {\small\sffamily\color{TextDark} #3}\\[5pt]
+    {\sffamily\small\color{TextDark} 学院/专业：\underline{\hspace{2.9cm}}\quad 班级：\underline{\hspace{1.8cm}}\quad 学号：\underline{\hspace{2.5cm}}\quad 姓名：\underline{\hspace{1.8cm}}}
+  \end{center}
+  \vspace{2pt}{\color{TextDark}\rule{\linewidth}{1.1pt}}
+  \ifx&#4&\else
+    \begin{center}\vspace{-2pt}{\footnotesize\sffamily\color{gray} #4}\end{center}
+  \fi
+  \vspace{2pt}
+}
+
+% Writable blank space box for printable exam papers
+% Usage: \answerspace{4.5cm}  (faint border so students see clear workspace & saves ink)
+\newcommand{\answerspace}[1]{%
+  \par\addvspace{0.3em}\noindent
+  \begin{tikzpicture}
+    \draw[color=SoftGrid, line width=0.55pt, dashed, rounded corners=2pt] (0,0) rectangle (\linewidth, #1);
+  \end{tikzpicture}
+  \par\addvspace{0.45em}%
+}
+
+% Printable blank space without border (just clean whitespace for tight fill-in/short Qs)
+\newcommand{\blankspace}[1]{\par\vspace{#1}\par}
+
+% Problem heading (v2.1 clean exam-paper style: NO heavy tutoring-book banner boxes!)
+\newcommand{\probbox}[2]{%
+  \par\addvspace{0.95em}\needspace{7\baselineskip}%
+  \noindent{\sffamily\bfseries\color{NavyBlue}#1}%
+  \ifx&#2&\else\quad{\normalfont\small\color{gray}（#2）}\fi
+  \par\nopagebreak\addvspace{0.25em}%
+}
+
+% Native exam-paper question number lead-in: \examq{1.}{7 分} 题干...
+\newcommand{\examq}[2]{%
+  \par\addvspace{0.95em}\needspace{7\baselineskip}%
+  \noindent{\bfseries\color{TextDark}#1}%
+  \ifx&#2&\else{\small\color{gray}（#2）}\fi
+  \;\ignorespaces
+}
+
+% Subtle horizontal divider between major problems (light, airy — or leave pure whitespace)
+\newcommand{\probsep}{\par\addvspace{0.55em}{\color{SoftGrid}\hrule height 0.35pt}\addvspace{0.45em}}
+
+% Original Problem Statement (v2.1: NO separate box/module/bg/label — flows naturally as real exam text!)
+\newenvironment{origqbox}{%
+  \par\addvspace{0.12em}\color{TextDark}\ignorespaces
+}{%
+  \par\addvspace{0.35em}%
+}
+
+% Inline clean Answer line (v2.1: NO heavy cyan card — crisp readable key line!)
+\newcommand{\quickans}[1]{%
+  \par\addvspace{0.25em}\needspace{4\baselineskip}%
+  \noindent{\sffamily\bfseries\color{TealAccent}答案：}\;{\color{NavyBlue}#1}%
+  \par\nopagebreak\addvspace{0.25em}%
+}
+\newenvironment{ansbox}{%
+  \par\addvspace{0.25em}\needspace{4\baselineskip}\color{NavyBlue}\ignorespaces
+}{%
+  \par\nopagebreak\addvspace{0.25em}%
+}
+
+% Clean restrained exam note / errata line (optional subtle left bar instead of bright yellow box)
+\newtcolorbox{notebox}{
+  enhanced, breakable,
+  colback=OrigBg, colframe=NoteBorder,
+  boxrule=0pt, leftrule=2.0pt, arc=0pt,
+  left=9pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=6pt, after skip=6pt,
+  fontupper=\small\linespread{1.38}\selectfont\color{TextDark}
+}
+
+% Non-splitting figure + caption
+\newcommand{\examfig}[3]{%
+  \par\addvspace{0.55em}\noindent\begin{minipage}{\linewidth}\centering
+    \includegraphics[width=#3\linewidth,max height=0.56\textheight,keepaspectratio]{#1}\\[3pt]
+    {\footnotesize\sffamily\color{gray} #2}
+  \end{minipage}\par\addvspace{0.55em}
+}
+
+% Summary / Quick-Answer Overview box
+\newtcolorbox{summarybox}{
+  enhanced, breakable,
+  colback=LightTint, colframe=NavyBlue,
+  boxrule=0.6pt, arc=2.5pt,
+  left=12pt, right=12pt, top=8pt, bottom=8pt,
+  before skip=8pt, after skip=12pt
+}
+
+\endinput
